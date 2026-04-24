@@ -100,16 +100,39 @@ h1 {
 }
 
 .card {
-  width: 180px;           /* 카드 가로 크기 고정 */
-  height: 320px;          /* 카드 세로 크기 고정 */
+  width: min(180px, 28vw);
+  aspect-ratio: 9 / 16;
+  height: auto;
   margin: 0 auto;
   border-radius: 8px;
   border: 0.5px solid black;
-  overflow: hidden;       /* 프레임 밖으로 튀어나오는 이미지 숨김 */
+  overflow: hidden;
   display: flex;
   justify-content: center;
   align-items: center;
-  background-color: white; /* 여백이 생기면 하얀 배경 */
+  background-color: white;
+}
+    @media (max-width: 600px) {
+  body {
+    padding: 10px;
+  }
+
+  .card-container,
+  .card-container-4,
+  .card-container-6,
+  .card-container-8,
+  .card-container-9 {
+    gap: 4px;
+  }
+
+  .card {
+    width: 29vw;
+  }
+
+  .card-container-4,
+  .card-container-8 {
+    grid-template-columns: repeat(2, 1fr);
+  }
 }
 
 .card img {
